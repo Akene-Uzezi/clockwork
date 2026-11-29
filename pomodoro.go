@@ -14,18 +14,25 @@ func pomodorotimer() {
 	args := flag.Args()
 	var p string
 	var b string
+	var lb string
 	var c int
 	if len(args) < 3 {
 		log.Println("pomodoro cycle duration and break duration not stated. using default")
 		p = "25m"
 		b = "5m"
+		lb = "15m"
 		c = 4
 	} else {
 		p = args[0]
 		b = args[1]
-		c, err := strconv.Atoi(args[2])
-		if err != nil {
-			log.Printf("invalid cycle. expected a number got: %v", c)
+		lb = args[2]
+		if len(args) >= 4 {
+			var err error
+			if c, err = strconv.Atoi(args[3]); err != nil {
+				log.Printf("invalid cycle. expected a number got: %v", args[3])
+				c = 4
+			}
+		} else {
 			c = 4
 		}
 	}
@@ -72,7 +79,7 @@ func pomodorotimer() {
 					cycle++
 					if cycle == c {
 						fmt.Print("\033[2K\rPomodoro done! Starting long break...\a")
-						remaining = 15 * time.Minute
+						remaining, _ = time.ParseDuration(lb)
 						cycle = 0
 					} else {
 						fmt.Print("\033[2K\rPomodoro done! Starting break...\a")
