@@ -35,11 +35,12 @@ timer <duration>
 ### Pomodoro Mode
 
 ```bash
-timer -p <work-duration> <break-duration> [cycles]
+timer -p <work-duration> <break-duration> <long-break-duration> [cycles]
 ```
 
 - `work-duration`: Work session length (default: 25m)
 - `break-duration`: Short break length (default: 5m)
+- `long-break-duration`: Long break length after N cycles (default: 15m)
 - `cycles`: Number of work cycles before long break (default: 4)
 
 ## Duration Format
@@ -54,7 +55,7 @@ Uses Go's `time.ParseDuration` format:
 | `45s` | 45 seconds |
 | `1h30m15s` | 1 hour 30 minutes 15 seconds |
 
-Defaults: `30s` for timer mode, `25m`/`5m`/`4` for pomodoro mode.
+Defaults: `30s` for timer mode, `25m`/`5m`/`15m`/`4` for pomodoro mode.
 
 ### Examples
 
@@ -66,10 +67,10 @@ timer 90s             # 90 second timer
 timer                 # Default 30 second timer
 
 # Pomodoro examples
-timer -p                          # Default: 25m work / 5m break / 4 cycles
-timer -p 50m 10m                  # 50m work / 10m break / 4 cycles
-timer -p 1h 15m                   # 1h work / 15m break / 4 cycles
-timer -p 25m 5m 3                 # 25m work / 5m break / 3 cycles before long break
+timer -p                          # Default: 25m work / 5m break / 15m long break / 4 cycles
+timer -p 50m 10m 15m              # 50m work / 10m break / 15m long break / 4 cycles
+timer -p 1h 15m 20m               # 1h work / 15m break / 20m long break / 4 cycles
+timer -p 25m 5m 15m 3             # 25m work / 5m break / 15m long break / 3 cycles before long break
 ```
 
 ## Controls
@@ -91,8 +92,8 @@ Counts down from specified duration, updating display every second in `MM:SS` fo
 
 Runs alternating work and break cycles:
 
-- Default: 25 minutes work / 5 minutes break
-- After N work cycles (default 4), takes a long break (15 minutes)
+- Default: 25 minutes work / 5 minutes break / 15 minutes long break
+- After N work cycles (default 4), takes a long break
 - Cycles continue indefinitely until stopped
 - Each transition plays a terminal bell
 - Displays current cycle number during work sessions
@@ -101,12 +102,12 @@ Runs alternating work and break cycles:
 
 ```
 .
-├── main.go           # Entry point, parses flags
-├── timer.go          # Timer mode implementation
-├── pomodoro.go       # Pomodoro mode implementation
-├── util.go           # Shared utilities (display, input handling)
-├── go.mod            # Go module definition
-├── buildandinstall.sh # Build and install script
+├── main.go               # Entry point, parses flags
+├── timer.go              # Timer mode implementation
+├── pomodoro.go           # Pomodoro mode implementation
+├── util.go               # Shared utilities (display, input handling)
+├── go.mod                # Go module definition
+├── buildandinstall.sh    # Build and install script
 └── README.md
 ```
 

@@ -17,7 +17,7 @@ func pomodorotimer() {
 	var lb string
 	var c int
 	if len(args) < 3 {
-		log.Println("pomodoro cycle duration and break duration not stated. using default")
+		log.Println("pomodoro cylce duration, break duration and long break duration have to be stated. using default")
 		p = "25m"
 		b = "5m"
 		lb = "15m"
