@@ -2,7 +2,7 @@
 
 A simple command-line countdown timer written in Go with two modes: Timer and Pomodoro.
 
-[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/akene-uzezi/clockwork?utm_source=readme&utm_medium=badge)
+[![Architecture diagram of akene-uzezi/clockwork](https://gitdiagram.com/akene-uzezi/clockwork/diagram.png)](https://gitdiagram.com/akene-uzezi/clockwork?utm_source=readme&utm_medium=picture)
 
 ## Installation
 
