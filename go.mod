@@ -1,3 +1,3 @@
-module github.com/Akene-Uzezi/timer
+module github.com/Akene-Uzezi/clockwork
 
 go 1.22
