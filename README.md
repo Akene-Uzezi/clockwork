@@ -1,4 +1,4 @@
-# SkillTimer
+# Clockwork
 
 A simple command-line countdown timer written in Go with two modes: Timer and Pomodoro.
 
@@ -16,26 +16,26 @@ After installation, run `timer <duration>` from anywhere.
 Or build locally:
 
 ```bash
-go build -o skilltimer .
-./skilltimer 5m
+go build -o clockwork .
+./clockwork 5m
 ```
 
 ## Usage
 
 ```bash
-timer [flags] <duration>
+clockwork [flags] <duration>
 ```
 
 ### Timer Mode (default)
 
 ```bash
-timer <duration>
+clockwork <duration>
 ```
 
 ### Pomodoro Mode
 
 ```bash
-timer -p <work-duration> <break-duration> <long-break-duration> [cycles]
+clockwork -p <work-duration> <break-duration> <long-break-duration> [cycles]
 ```
 
 - `work-duration`: Work session length (default: 25m)
@@ -61,16 +61,16 @@ Defaults: `30s` for timer mode, `25m`/`5m`/`15m`/`4` for pomodoro mode.
 
 ```bash
 # Timer examples
-timer 5m              # 5 minute timer
-timer 1h30m           # 1 hour 30 minute timer
-timer 90s             # 90 second timer
-timer                 # Default 30 second timer
+clockwork 5m              # 5 minute timer
+clockwork 1h30m           # 1 hour 30 minute timer
+clockwork 90s             # 90 second timer
+clockwork                 # Default 30 second timer
 
 # Pomodoro examples
-timer -p                          # Default: 25m work / 5m break / 15m long break / 4 cycles
-timer -p 50m 10m 15m              # 50m work / 10m break / 15m long break / 4 cycles
-timer -p 1h 15m 20m               # 1h work / 15m break / 20m long break / 4 cycles
-timer -p 25m 5m 15m 3             # 25m work / 5m break / 15m long break / 3 cycles before long break
+clockwork -p                          # Default: 25m work / 5m break / 15m long break / 4 cycles
+clockwork -p 50m 10m 15m              # 50m work / 10m break / 15m long break / 4 cycles
+clockwork -p 1h 15m 20m               # 1h work / 15m break / 20m long break / 4 cycles
+clockwork -p 25m 5m 15m 3             # 25m work / 5m break / 15m long break / 3 cycles before long break
 ```
 
 ## Controls
