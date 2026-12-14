@@ -30,5 +30,8 @@ func parseInput(togglePause chan<- struct{}) {
 		if cmd == "s" {
 			os.Exit(0)
 		}
+		if cmd == "ss" {
+			// todo: start server that listens for a client
+		}
 	}
 }
