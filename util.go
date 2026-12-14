@@ -6,6 +6,8 @@ import (
 	"os"
 	"strings"
 	"time"
+
+	"github.com/Akene-Uzezi/protocolfortimer/pkg/server"
 )
 
 func printRemaining(remaining time.Duration) {
@@ -31,7 +33,8 @@ func parseInput(togglePause chan<- struct{}) {
 			os.Exit(0)
 		}
 		if cmd == "ss" {
-			// todo: start server that listens for a client
+			server := server.New(":3000", 5*time.Second, 10*time.Second)
+			fmt.Println(server)
 		}
 	}
 }
