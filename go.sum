@@ -1,5 +1,5 @@
-github.com/Akene-Uzezi/protocolfortimer v0.0.2 h1:hXM5+0dvrzU5ruIubeBF37ppuzm37wF0W/AotpndLcU=
-github.com/Akene-Uzezi/protocolfortimer v0.0.2/go.mod h1:60yt5cUEQVxMH9RjOGJRnUD84lKMOgS/ya1nTwmh1BI=
+github.com/Akene-Uzezi/protocolfortimer v0.0.3 h1:XN5vB9CxXebZoiF8CGHRucSJnRfg4irfGBcIFF3Uf/4=
+github.com/Akene-Uzezi/protocolfortimer v0.0.3/go.mod h1:60yt5cUEQVxMH9RjOGJRnUD84lKMOgS/ya1nTwmh1BI=
 github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=
 github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
 go.yaml.in/yaml/v3 v3.0.5 h1:N6y/pJk8buWs9NY5ERU2HSMfm+IuD/OtfdAnq6kESPw=
